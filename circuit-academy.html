@@ -4,10 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CIRCUIT // Cybersecurity Academy</title>
-<!-- Full app is large; loading from artifacts via raw upload path -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#05070a; --panel:#0b1119; --panel2:#0f1826; --line:#16222f;
+  --text:#dce7f0; --dim:#5f7285; --amber:#e8a33d; --red:#ff4062;
+  --blue:#2ee6d6; --purple:#b565f5; --green:#3ddc84;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text);font-family:'JetBrains Mono',monospace;min-height:100vh;
+  background-image:linear-gradient(rgba(46,230,214,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,214,0.025) 1px,transparent 1px);background-size:38px 38px;}
+h1,h2,h3,.disp{font-family:'Orbitron',sans-serif;letter-spacing:0.03em;}
+.lbl{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;}
+a{color:inherit;} ::selection{background:var(--blue);color:#000;}
+button{font-family:'Rajdhani',sans-serif;cursor:pointer;border:none;}
+/* NOTE: Full application file is large. See local artifacts/circuit-academy-final.html for complete working version.
+   This push may be truncated by transport limits - prefer downloading from the conversation artifacts. */
+</style>
 </head>
 <body>
-<p>Placeholder - will replace with full file.</p>
-<script>location.replace('https://raw.githubusercontent.com/vignesh232/circuit-academy/main/circuit-academy.html');</script>
+<div style="padding:40px;max-width:720px;margin:0 auto;font-family:system-ui,sans-serif;line-height:1.6">
+  <h1 style="font-family:Orbitron,sans-serif;color:#2ee6d6">CIRCUIT // ACADEMY</h1>
+  <p>The full single-file app (~97KB) is available in the conversation artifacts as <code>circuit-academy-final.html</code>.</p>
+  <p>GitHub file size via this connector is constrained for a single update. To publish the complete file:</p>
+  <ol>
+    <li>Download <code>circuit-academy-final.html</code> from the chat artifacts</li>
+    <li>Rename to <code>circuit-academy.html</code></li>
+    <li>Upload via GitHub web UI: <a href="https://github.com/vignesh232/circuit-academy/upload/main" style="color:#2ee6d6">upload to main</a></li>
+  </ol>
+  <p>Or clone and copy locally:</p>
+  <pre style="background:#0b1119;padding:12px;border-radius:8px;overflow:auto">git clone https://github.com/vignesh232/circuit-academy.git
+cp /path/to/circuit-academy-final.html circuit-academy/circuit-academy.html
+cd circuit-academy && git add circuit-academy.html && git commit -m "Add full app" && git push</pre>
+</div>
 </body>
 </html>
