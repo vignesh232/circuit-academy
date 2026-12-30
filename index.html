@@ -14,9 +14,12 @@ body{margin:0;background:#05070a;color:#dce7f0;font-family:system-ui,sans-serif;
 <script>
 (async function(){
   try {
-    const res = await fetch('./payload.b64');
-    if(!res.ok) throw new Error('payload HTTP '+res.status);
-    const B64 = (await res.text()).trim();
+    const parts = ['./payload/p0.b64','./payload/p1.b64','./payload/p2.b64','./payload/p3.b64'];
+    const texts = await Promise.all(parts.map(p => fetch(p).then(r => {
+      if(!r.ok) throw new Error(p+' HTTP '+r.status);
+      return r.text();
+    })));
+    const B64 = texts.join('').replace(/\s+/g,'');
     const bin = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
     const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
     const html = await new Response(stream).text();
