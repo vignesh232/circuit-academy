@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIRCUIT // Cybersecurity Academy</title>
+<style>
+body{margin:0;background:#05070a;color:#dce7f0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.boot{text-align:center;line-height:1.6;opacity:.85}.boot b{color:#2ee6d6}
+</style>
+</head>
+<body>
+<div class="boot">Loading <b>CIRCUIT // ACADEMY</b>…</div>
+<script>
+(async function(){
+  try {
+    const res = await fetch('./payload.b64');
+    if(!res.ok) throw new Error('payload HTTP '+res.status);
+    const B64 = (await res.text()).trim();
+    const bin = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
+    const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const html = await new Response(stream).text();
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    document.body.innerHTML = '<div class="boot" style="color:#ff4062;max-width:28rem">Could not load academy ('+e.message+'). Use Chrome, Edge, or Firefox.</div>';
+  }
+})();
+</script>
+</body>
+</html>
